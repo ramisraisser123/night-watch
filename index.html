@@ -728,7 +728,7 @@ const MODES={arena:ARENA,zombies:ZOMB,mini:MINI};
 // ---------- flow ----------
 let state='menu',mode=ARENA,view='fps',now=0;
 let best={};try{best=JSON.parse(localStorage.getItem('sh-best')||'{}')||{};}catch(e){best={};}
-function showRecords(){$('#rec-arena').textContent=best.arena?`Rekord: ${best.arena} kills`:'';$('#rec-zombies').textContent=best.zombies?`Rekord: runda ${best.zombies}`:'';$('#rec-mini').textContent=best.mini?`Rekord: ${best.mini} poäng`:'';}
+function showRecords(){const r=(s,t)=>{const el=$(s);if(el)el.textContent=t;};r('#rec-arena',best.arena?`Rekord: ${best.arena} kills`:'');r('#rec-zombies',best.zombies?`Rekord: runda ${best.zombies}`:'');r('#rec-mini',best.mini?`Rekord: ${best.mini} poäng`:'');}
 showRecords();
 function startMode(id){
   initAudio();mode=MODES[id];view=mode.view;
